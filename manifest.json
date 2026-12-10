@@ -1,0 +1,24 @@
+{
+  "name": "SAMU 192 Sousa-PB | Central Operacional",
+  "short_name": "SAMU Sousa",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b14",
+  "theme_color": "#e11d48",
+  "icons": [
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/b/be/Samu192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/b/be/Samu192.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
