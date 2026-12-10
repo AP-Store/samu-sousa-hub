@@ -266,7 +266,7 @@
     </div>
 
     <nav class="link-list" aria-label="Sistemas do SAMU">
-      <a class="link-btn equipes-card" href="https://l1nk.dev/enviodeequipes" target="_blank" rel="noopener noreferrer">
+      <a class="link-btn equipes-card" id="equipesLink" href="https://l1nk.dev/enviodeequipes">
         <span>
           <span class="link-title">Envio de Equipes</span>
           <span class="link-desc">Registro de plantão (07h e 19h) e painel da regulação</span>
@@ -275,7 +275,7 @@
         <span class="arrow">→</span>
       </a>
 
-      <a class="link-btn farmacia-card" id="farmaciaLink" href="https://script.google.com/macros/s/AKfycbyvMj4sBMdxuJobSuzqn2TDEvMiNmazd4HuUU5MbQmncArWJiIT8MS43hUT5N_5mvql/exec" target="_blank" rel="noopener noreferrer">
+      <a class="link-btn farmacia-card" id="farmaciaLink" href="https://script.google.com/macros/s/AKfycbyvMj4sBMdxuJobSuzqn2TDEvMiNmazd4HuUU5MbQmncArWJiIT8MS43hUT5N_5mvql/exec">
         <span>
           <span class="link-title">Sistema Farmácia</span>
           <span class="link-desc">Solicitação de insumos, controle CAF e painel restrito</span>
@@ -292,6 +292,8 @@
   </div>
 
   <script>
+    // COLE AQUI O LINK DIRETO (/exec) DO ENVIO DE EQUIPES PARA ELIMINAR O ENCURTADOR COM ANÚNCIOS:
+    const EQUIPES_URL = 'https://l1nk.dev/enviodeequipes';
     const FARMACIA_URL = 'https://script.google.com/macros/s/AKfycbyvMj4sBMdxuJobSuzqn2TDEvMiNmazd4HuUU5MbQmncArWJiIT8MS43hUT5N_5mvql/exec';
     let deferredInstallPrompt = null;
 
@@ -299,6 +301,11 @@
       const saved = localStorage.getItem('samu_hub_dark');
       const isDark = saved === null ? true : saved === '1';
       applyTheme(isDark);
+
+      const equipesEl = document.getElementById('equipesLink');
+      if (EQUIPES_URL && EQUIPES_URL.trim()) {
+        equipesEl.href = EQUIPES_URL.trim();
+      }
 
       const farmaciaEl = document.getElementById('farmaciaLink');
       if (FARMACIA_URL && FARMACIA_URL.trim()) {
